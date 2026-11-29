@@ -17,7 +17,7 @@
   font-family: Arial, sans-serif;
 }
 
-#p11-toolbar button {
+#p11-toolbar button.p11-cat {
   padding: 6px 4px;
   border: none;
   border-radius: 6px;
@@ -25,15 +25,24 @@
   color: #fff;
   cursor: pointer;
   font-size: 11px;
+  font-family: inherit;
   transition: 0.15s;
 }
 
-#p11-toolbar button:hover {
+#p11-toolbar button.p11-cat:hover,
+#p11-toolbar button.p11-cat.active {
   background: #ff7f2a;
 }
 
-#p11-toolbar button:active {
+#p11-toolbar button.p11-cat:active {
   transform: translateY(1px);
+}
+
+#p11-toolbar button.p11-cat:focus-visible,
+#p11-panel .p11-close:focus-visible,
+#p11-panel .p11-item:focus-visible {
+  outline: 2px solid #ff9c59;
+  outline-offset: 1px;
 }
 
 #p11-toolbar a#p11-support-btn {
@@ -54,4 +63,139 @@
 
 #p11-toolbar a#p11-support-btn:active {
   transform: translateY(1px);
+}
+
+/* Flyout panel */
+
+#p11-panel {
+  position: fixed;
+  top: 50%;
+  right: 88px;
+  transform: translateY(-50%);
+  z-index: 999999;
+
+  width: 286px;
+  max-width: calc(100vw - 100px);
+  max-height: 78vh;
+  display: none;
+  flex-direction: column;
+
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid #333;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-family: Arial, sans-serif;
+  color: #eee;
+  overflow: hidden;
+}
+
+#p11-panel.open {
+  display: flex;
+}
+
+#p11-panel .p11-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-bottom: 1px solid #333;
+  flex: 0 0 auto;
+}
+
+#p11-panel .p11-title {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+#p11-panel .p11-close {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 18px;
+  line-height: 1;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+#p11-panel .p11-close:hover {
+  color: #fff;
+}
+
+#p11-panel .p11-body {
+  padding: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  flex: 1 1 auto;
+}
+
+#p11-panel .p11-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+#p11-panel .p11-body::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 2px;
+}
+
+#p11-panel .p11-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+#p11-panel .p11-item {
+  padding: 6px 5px;
+  border: none;
+  border-radius: 6px;
+  background: #444;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#p11-panel .p11-item.hid {
+  box-shadow: inset 2px 0 0 #d4883a;
+}
+
+#p11-panel .p11-item.cur {
+  background: #5a4230;
+  box-shadow: inset 0 0 0 1px #ff7f2a;
+}
+
+#p11-panel .p11-item:hover {
+  background: #ff7f2a;
+}
+
+#p11-panel .p11-item:active {
+  transform: translateY(1px);
+}
+
+#p11-panel .p11-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #999;
+}
+
+#p11-panel .p11-legend-mark {
+  flex: 0 0 auto;
+  width: 3px;
+  height: 11px;
+  border-radius: 1px;
+  background: #d4883a;
 }

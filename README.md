@@ -9,14 +9,10 @@ Some ISPs hide or block direct access to certain router settings pages. This ext
 ## ✨ Features
 
 - **Adds a clean, floating toolbar** directly inside the router interface
-- **One-click access** to pages such as:
-  - Cell Locking
-  - Frequency Lock
-  - USSD
-  - Flow / QoS settings
-  - NAT
-  - L2TP
-  - Unlock page (if supported)
+- **Category rail** with 8 groups: Cell, Net, Wi-Fi, FW, VPN, Diag, Sys, Voice
+- **Flyout panel** per category with one-click access to 101 pages, including routes
+  the firmware's own menu omits
+- **Hidden-page markers** flag routes your account's menu removes
 - **No redirects** to external servers
 - **No modification** to router firmware or backend
 - Works only on `http://192.168.8.1` (ZLT/P11 default UI)
@@ -55,15 +51,9 @@ Because this is a local extension, you can install it manually on Chrome or Fire
 ## 💡 How to Use
 
 1. Log in to your router at `192.168.8.1`
-2. After login, the toolbar appears on the right side
-3. Click any button:
-   - **Cell** → Cell Lock Page
-   - **Freq** → Frequency Lock
-   - **USSD** → USSD Page
-   - **Flow** → Flow/QoS
-   - **NAT** → NAT Settings
-   - **L2TP** → L2TP Tunnel Settings
-   - **Unlock** → Unlock Page (if firmware supports it)
+2. After login, the category rail appears on the right side
+3. Click a category to open its flyout, then click a page
+4. Press `Esc` or click outside to close the panel
 
 ### The extension does NOT:
 
@@ -77,7 +67,7 @@ Because this is a local extension, you can install it manually on Chrome or Fire
 ## 🔒 Security & Safety
 
 - Code runs **only** on `http://192.168.8.1/*`
-- No permissions beyond basic DOM injection
+- Read-only: only same-origin requests to the router's own API
 - No network activity other than the router's own API
 - No analytics or tracking
 - **Fully open-source**
@@ -92,6 +82,9 @@ Tested on:
 - **Chrome, Chromium, Brave, Edge** (Chromium-based)
 - **Mozilla Firefox** (v109+)
 - **Dialog ISP firmware** (others may work)
+
+Page availability differs between firmware builds. If a listed entry does
+not exist on your router, the router simply stays on its default view.
 
 ## 🧵 Extra
 
