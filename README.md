@@ -48,7 +48,7 @@ Because this is a local extension, you can install it manually on Chrome or Fire
 
 ### Firefox
 1. **Download or clone** this repository
-2. Open Firefox and go to `44
+2. Open Firefox and go to `about:debugging#/runtime/this-firefox`
 3. Click **Load Temporary Add-on...**
 4. Select the `manifest.json` file inside the downloaded folder
 
