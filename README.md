@@ -118,11 +118,13 @@ Commands:
 
 ## 🔑 Operator Password Generator (Browser)
 
-Open `docs/index.html` in any browser — no install or server needed. Enter the router's 15-digit IMEI to get the `Operator` account password.
+**Live:** [kawishkamd.github.io/p11-router-tools](https://kawishkamd.github.io/p11-router-tools/)
+
+You can also open `docs/index.html` locally in any browser. No install or server needed. Enter the router's 15-digit IMEI to get the `Operator` account password.
 
 - Runs entirely in the browser; the IMEI is never sent anywhere or stored.
 - Works offline.
-- For a hosted version, enable GitHub Pages with source `main` and folder `/docs`.
+- Hosted on GitHub Pages from `main` / `/docs`.
 
 ---
 
