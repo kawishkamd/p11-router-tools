@@ -99,7 +99,30 @@ chmod +x p11h.sh
 ./p11h.sh
 ```
 
+Commands:
+
+```bash
+./p11h.sh status
+./p11h.sh lockinfo
+./p11h.sh lock <earfcn> <pci>
+./p11h.sh unlock
+./p11h.sh reboot
+./p11h.sh operator-password [imei]
+```
+
+`operator-password` derives the `Operator` web-account password from the 15-digit IMEI. If no IMEI is passed it reads the router's IMEI from its unauthenticated status API (no login required).
+
 > **Requirements:** `curl` and basic Unix tools. Tested on Linux.
+
+---
+
+## 🔑 Operator Password Generator (Browser)
+
+Open `docs/index.html` in any browser — no install or server needed. Enter the router's 15-digit IMEI to get the `Operator` account password.
+
+- Runs entirely in the browser; the IMEI is never sent anywhere or stored.
+- Works offline.
+- For a hosted version, enable GitHub Pages with source `main` and folder `/docs`.
 
 ---
 

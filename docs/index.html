@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZLT P11H Operator Password Generator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: #1f2328;
+      background: #f6f7f9;
+    }
+    main {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #d8dee4;
+      border-radius: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #57606a;
+      font-size: 0.95rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font: inherit;
+      border: 1px solid #afb8c1;
+      border-radius: 6px;
+    }
+    input:focus {
+      outline: 2px solid #0969da;
+      outline-offset: 1px;
+      border-color: #0969da;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: #1f6feb;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1a60cc; }
+    .error {
+      margin: 12px 0 0;
+      color: #cf222e;
+      font-size: 0.9rem;
+    }
+    .result {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f6f8fa;
+      border: 1px solid #d8dee4;
+      border-radius: 6px;
+    }
+    .result-label {
+      margin: 0 0 4px;
+      color: #57606a;
+      font-size: 0.85rem;
+    }
+    .password {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      word-break: break-all;
+    }
+    .result button {
+      margin-top: 12px;
+      color: #1f2328;
+      background: #eaeef2;
+    }
+    .result button:hover { background: #dde3e9; }
+    .note {
+      margin: 16px 0 0;
+      font-size: 0.85rem;
+    }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ZLT P11H Operator Password</h1>
+    <p>Enter the router's 15-digit IMEI. The password is calculated only in your browser.</p>
+
+    <form id="form">
+      <label for="imei">IMEI</label>
+      <input
+        id="imei"
+        name="imei"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="20"
+        placeholder="15-digit IMEI"
+        required
+      >
+      <button type="submit">Generate password</button>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <p class="result-label">Operator password</p>
+      <p id="password" class="password"></p>
+      <button id="copy" type="button">Copy password</button>
+      <p class="note">Username: <strong>Operator</strong> (capital O)</p>
+    </section>
+
+    <p class="note">
+      The IMEI is not sent anywhere and nothing is stored. You can find it on the
+      router label or in the router's status page.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function operatorPassword(imei) {
+        var values = [];
+        for (var k = 0; k < imei.length; k++) {
+          values.push(imei.charCodeAt(k));
+        }
+
+        var n = values.length;
+        var out = "";
+        var i, j, idx, product, m, code;
+
+        for (i = 0; i < 8; i++) {
+          var seed = 1;
+          for (j = 0; j < n; j++) {
+            while (seed > 0xFFFFFF) {
+              seed = (~seed) & 0xFFFFFF;
+            }
+            idx = (i + j) % n;
+            product = ((i + 1) * (j + 1)) & 0xFF;
+            seed += values[idx] * product;
+          }
+          while (seed > 0xFFFFFF) {
+            seed = (~seed) & 0xFFFFFF;
+          }
+
+          m = seed % 52;
+          if (m < 10) {
+            code = 48 + m;
+          } else if (m < 36) {
+            code = 55 + m;
+          } else {
+            code = 61 + m;
+          }
+
+          if (code === 49 || code === 73 || code === 76 || code === 105 || code === 108) {
+            code += 1;
+          }
+
+          out += String.fromCharCode(code);
+        }
+
+        return out;
+      }
+
+      var form = document.getElementById("form");
+      var imeiInput = document.getElementById("imei");
+      var errorEl = document.getElementById("error");
+      var resultEl = document.getElementById("result");
+      var passwordEl = document.getElementById("password");
+      var copyButton = document.getElementById("copy");
+      var currentPassword = "";
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var imei = imeiInput.value.replace(/\s+/g, "");
+        if (!/^\d{15}$/.test(imei)) {
+          errorEl.textContent = "Enter a 15-digit IMEI containing only numbers.";
+          errorEl.hidden = false;
+          resultEl.hidden = true;
+          currentPassword = "";
+          return;
+        }
+
+        errorEl.hidden = true;
+        currentPassword = operatorPassword(imei);
+        passwordEl.textContent = currentPassword;
+        copyButton.textContent = "Copy password";
+        resultEl.hidden = false;
+      });
+
+      copyButton.addEventListener("click", function () {
+        if (!currentPassword) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentPassword).then(function () {
+            copyButton.textContent = "Copied";
+          }).catch(function () {
+            copyButton.textContent = "Copy failed";
+          });
+        } else {
+          copyButton.textContent = "Copy unavailable";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
