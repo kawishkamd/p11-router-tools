@@ -216,6 +216,7 @@
    */
   var HIDE_RULES = [
     ["CELL_LOCK", "set", ["#net_lockpci"]],
+    ["FREQUENCY", "set", ["#frequency"]],
     ["TR069", "set", ["#tr069config"]],
     ["PIN_MANAGEMENT", "set", ["#pin_management"]],
     ["NAT", "set", ["#nat"]],
@@ -263,7 +264,9 @@
     ["HIDE_VOIP_ADVANCE", "clear", ["#voip_advanced"]],
     ["HIDE_OTA_UPGRADE", "clear", ["#ota_upgrade"]],
     ["HIDE_DORMANCY_TIME", "clear", ["#dormancy_time"]],
-    ["HIDE_LOCK_CELL", "clear", ["#unlock_cell"]],
+    // The firmware detaches the single nav item (id "unlock_cell") that both
+    // of these pages live under, so mark both.
+    ["HIDE_LOCK_CELL", "clear", ["#lock_cell", "#unlock_cell"]],
     ["HIDE_LOCK_IMSI", "clear", ["#imsi_clear"]],
     ["HIDE_GRE_SETTING", "clear", ["#gre_set"]],
     ["HIDE_VOIP_LOG", "clear", ["#voip_log"]],
@@ -322,7 +325,7 @@
 
   function computeHidden(power, d) {
     var out = [];
-    var add = function (list) { out.push.apply(out, list); };
+    var add = function (list) { if (list) out.push.apply(out, list); };
 
     if (power === "2" || power === "3") {
       var isUser = power === "3";
@@ -341,6 +344,8 @@
       add(POWER_HIDDEN[power]);
     }
 
+    // Powers other than 2/3 get no bit-based masking, but the unconditional
+    // removals below still apply (power 4 is a valid account level).
     if (power !== "1") {
       add(NON_ADMIN_HIDDEN);
       if (d.hide_at_send !== undefined && d.hide_at_send !== "yes") add(["#send_at"]);
@@ -359,10 +364,11 @@
       var d = res[1];
       var p = power === undefined || power === null ? "" : String(power);
       // Not logged in, unknown power, or an unparsable response:
-      // mark nothing rather than guess.
-      if (["1", "2", "3"].indexOf(p) === -1) return;
+      // mark nothing rather than guess. Power 4 is a valid account level
+      // (permissionTorD) but is not masked by either hide list.
+      if (["1", "2", "3", "4"].indexOf(p) === -1) return;
       if (!d || typeof d !== "object" || d.raw) return;
-      if (p !== "1") {
+      if (p === "2" || p === "3") {
         var mask = p === "3" ? d.tz_web_user_hide : d.tz_web_page_hide;
         if (typeof mask !== "string") return;
       }
